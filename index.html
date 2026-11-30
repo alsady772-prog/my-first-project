@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد التعليمي العربي</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Tahoma,Arial;
+  background:#f3f6fa;
+  color:#183153;
+}
+header {
+  background:#123d35;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+header h1 {margin:0 0 10px}
+.container {
+  max-width:850px;
+  margin:25px auto;
+  padding:15px;
+}
+.card {
+  background:white;
+  padding:22px;
+  margin-bottom:18px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #00000012;
+}
+textarea {
+  width:100%;
+  min-height:110px;
+  padding:12px;
+  border:1px solid #ccd5df;
+  border-radius:9px;
+  font-size:16px;
+  font-family:inherit;
+}
+button {
+  background:#176b55;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:9px;
+  cursor:pointer;
+  margin-top:12px;
+  font-size:16px;
+}
+button:hover {background:#104b3c}
+#result {
+  background:#f0f7f4;
+  padding:15px;
+  margin-top:15px;
+  border-radius:9px;
+  white-space:pre-wrap;
+  line-height:1.8;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  color:#657786;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>المساعد التعليمي العربي</h1>
+  <p>مساحة تعليمية بسيطة للطلاب والمعلمين</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>مرحباً بك!</h2>
+  <p>استخدم الأدوات التعليمية لمساعدتك في تنظيم دراستك.</p>
+</section>
+
+<section class="card">
+  <h2>📝 منظم الملاحظات</h2>
+  <textarea id="notes" placeholder="اكتب ملاحظاتك الدراسية هنا..."></textarea>
+  <button onclick="saveNotes()">حفظ الملاحظات</button>
+  <button onclick="showNotes()">عرض الملاحظات</button>
+  <div id="result"></div>
+</section>
+
+<section class="card">
+  <h2>📚 نصيحة دراسية</h2>
+  <p id="tip">اضغط الزر للحصول على نصيحة مفيدة.</p>
+  <button onclick="newTip()">نصيحة جديدة</button>
+</section>
+
+<section class="card">
+  <h2>🎯 قائمة المهام</h2>
+  <textarea id="tasks" placeholder="اكتب مهامك الدراسية..."></textarea>
+  <button onclick="saveTasks()">حفظ المهام</button>
+  <div id="taskResult"></div>
+</section>
+
+</main>
+
+<footer>
+  مشروع مفتوح المصدر - المساعد التعليمي العربي
+</footer>
+
+<script>
+function saveNotes() {
+  localStorage.setItem("studyNotes",
+    document.getElementById("notes").value);
+  document.getElementById("result").textContent =
+    "تم حفظ ملاحظاتك على هذا الجهاز.";
+}
+
+function showNotes() {
+  document.getElementById("result").textContent =
+    localStorage.getItem("studyNotes") || "لا توجد ملاحظات محفوظة.";
+}
+
+function saveTasks() {
+  localStorage.setItem("studyTasks",
+    document.getElementById("tasks").value);
+  document.getElementById("taskResult").textContent =
+    "تم حفظ المهام بنجاح.";
+}
+
+const tips = [
+  "نظم وقتك واجعل لكل مادة وقتاً محدداً.",
+  "راجع دروسك باستمرار ولا تؤجل المذاكرة.",
+  "خذ استراحة قصيرة بين فترات الدراسة.",
+  "اكتب أهم المعلومات لتسهيل مراجعتها."
+];
+
+function newTip() {
+  const i = Math.floor(Math.random() * tips.length);
+  document.getElementById("tip").textContent = tips[i];
+}
+</script>
+
+</body>
+</html>
